@@ -48,3 +48,47 @@
 
 .bonus-small { margin-top: var(--sp-3); font-size: var(--fs-s); color: var(--text-muted); }
 .table a { color: var(--orange); }
+.table tbody th:has(a) { color: var(--orange); } /* la "e" tra due link (es. Tende da sole e zanzariere) */
+
+/* "Il bonus senza pensieri": card numerate, logo partner in basso al centro */
+.why-bonus { display: grid; gap: var(--sp-3); }
+@media (min-width: 900px) { .why-bonus { grid-template-columns: repeat(3, 1fr); } }
+.why-bonus__card { display: flex; flex-direction: column; padding: var(--sp-4); background: var(--white); border-radius: var(--radius-m); border-top: 3px solid var(--orange); }
+.why-bonus__num { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--orange); margin-bottom: var(--sp-2); }
+.why-bonus__card h3 { font-size: var(--fs-h3); margin-bottom: var(--sp-2); }
+.why-bonus__card > p { color: var(--text-muted); }
+.why-bonus__foot { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: var(--sp-3); font-weight: 600; color: var(--ink); }
+.why-bonus__foot svg { flex: none; color: var(--orange); stroke: var(--orange); }
+.why-bonus__partner { margin-top: auto; padding-top: var(--sp-3); display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.why-bonus__partner img { width: 84px; height: auto; }
+.why-bonus__partner span { font-size: var(--fs-xs, 0.8rem); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+
+/* "Cosa ti serve": documenti con chi se ne occupa */
+.docs { display: grid; gap: var(--sp-4); align-items: start; }
+@media (min-width: 1000px) { .docs { grid-template-columns: 5fr 7fr; gap: var(--sp-5, 3rem); } .docs__head { position: sticky; top: 6rem; } }
+.docs__lead { margin-top: var(--sp-2); font-size: 1.15rem; color: var(--text-muted); }
+.docs__lead strong { color: var(--ink); }
+.docs__alert { margin-top: var(--sp-3); padding: var(--sp-3); border-left: 4px solid var(--orange); background: var(--white); border-radius: 0 var(--radius-m) var(--radius-m) 0; color: var(--text-muted); }
+.docs__alert strong { display: block; margin-bottom: 0.25rem; color: var(--ink); }
+.docs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); counter-reset: none; }
+.docs__item { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2); align-items: start; padding: var(--sp-3); background: var(--white); border-radius: var(--radius-m); border: 1px solid rgba(24, 28, 36, 0.08); }
+.docs__item--you { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange) inset; }
+.docs__num { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; font-family: var(--font-display); font-size: 1.1rem; color: var(--white); background: var(--ink); }
+.docs__item--you .docs__num { background: var(--orange); }
+.docs__item h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 1.2rem; margin: 0.2rem 0 0.4rem; }
+.docs__item p { color: var(--text-muted); }
+.docs__item p strong { color: var(--ink); font-weight: 600; }
+.docs__tag { display: inline-block; padding: 0.15rem 0.6rem; font-family: var(--font-body, inherit); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); background: var(--orange); border-radius: 999px; }
+.docs__tag--us { color: var(--ink); background: rgba(24, 28, 36, 0.08); }
+
+/* "Due modi": kicker, esempio numerico, nota */
+.option__kicker { font-family: var(--font-display); font-size: var(--fs-xs, 0.8rem); letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.4rem; }
+.option__example { margin: var(--sp-3) 0; padding: var(--sp-3); border-radius: var(--radius-m); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
+.option__example--light { background: var(--fog, #f1efea); border-color: rgba(24, 28, 36, 0.08); }
+.option__example-title { font-size: var(--fs-xs, 0.8rem); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; margin-bottom: var(--sp-1); }
+.option__example ul { list-style: none; margin: 0; padding: 0; }
+.option__example li { display: flex; justify-content: space-between; gap: var(--sp-2); padding: 0.45rem 0; border-bottom: 1px dashed rgba(127, 127, 127, 0.35); }
+.option__example li strong { font-family: var(--font-display); font-size: 1.25rem; white-space: nowrap; }
+.option--main .option__example li strong { color: var(--orange); }
+.option__example-total { margin-top: var(--sp-2); }
+.options__note { margin-top: var(--sp-3); font-size: var(--fs-xs, 0.8rem); color: var(--text-muted); max-width: 70ch; }
