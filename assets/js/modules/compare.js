@@ -3,7 +3,7 @@
 // 1. "Show, don't tell": la prima volta che lo slider entra nello schermo la maniglia fa da sola
 //    un piccolo va e vieni (sinistra -> destra -> centro), così il gesto si vede prima di leggerlo.
 // 2. Etichetta d'azione sotto la maniglia, che la segue: "Scorri col dito" (touch) / "Trascina per confrontare" (mouse),
-//    con frecce ‹ ›. Sparisce al primo utilizzo.
+//    con frecce ‹ ›. Sparisce mentre si usa lo slider e torna 2 s dopo, insieme al va e vieni.
 // 3. Anello che pulsa intorno alla maniglia finché non si usa.
 // 4. Tastiera: frecce sinistra/destra sul range (accessibile), focus visibile sulla maniglia.
 // Con "riduci movimento" attivo niente animazioni: resta solo l'etichetta.
@@ -17,6 +17,7 @@
 //   in cui si raccoglie al telaio opposto): la barra coincide con il bordo vero della rete, che si raccoglie a sinistra.
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
 const TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)");
+const REPLAY_MS = 2000;
 
 export function initCompare() {
   const items = [...document.querySelectorAll("[data-compare]")];
@@ -128,17 +129,29 @@ export function initCompare() {
     el.appendChild(hint);
 
     const used = () => {
+      clearTimeout(el._replayT);
       if (el.classList.contains("is-used")) return;
       el.classList.add("is-used");
       el._peekStop = true;
     };
+    // 2 s dopo l'ultimo utilizzo tornano le indicazioni (etichetta + anello) e riparte il va e vieni dimostrativo
+    let pressing = false;
+    const arm = () => {
+      clearTimeout(el._replayT);
+      if (pressing) return;
+      el._replayT = setTimeout(() => replay(el, io), REPLAY_MS);
+    };
     ["pointerdown", "touchstart", "keydown"].forEach((ev) =>
       range.addEventListener(ev, used, { passive: true })
     );
-    range.addEventListener("input", (e) => { if (e.isTrusted && !el._peeking) used(); });
+    range.addEventListener("input", (e) => { if (e.isTrusted && !el._peeking) { used(); arm(); } });
+    range.addEventListener("keyup", arm);
     // mentre si tiene premuto / si trascina: classe is-active (mostra "‹ Chiudi | Apri ›" anche su touch)
-    const on = () => el.classList.add("is-active");
-    const off = () => el.classList.remove("is-active");
+    const on = () => { pressing = true; clearTimeout(el._replayT); el.classList.add("is-active"); };
+    const off = () => {
+      el.classList.remove("is-active");
+      if (pressing) { pressing = false; arm(); }
+    };
     range.addEventListener("pointerdown", on);
     range.addEventListener("touchstart", on, { passive: true });
     ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach((ev) => window.addEventListener(ev, off, { passive: true }));
@@ -147,6 +160,20 @@ export function initCompare() {
 
     if (io && !REDUCED.matches) io.observe(el);
   });
+}
+
+// Dopo l'uso: indicazioni di nuovo visibili e dimostrazione ripetuta (solo se lo slider è ancora sullo schermo;
+// altrimenti riparte quando ci si torna). Con "riduci movimento" tornano solo etichetta e anello, senza movimento.
+function replay(el, io) {
+  if (el.classList.contains("is-active") || el._peeking) return;
+  el.classList.remove("is-used");
+  el._peekStop = false;
+  if (REDUCED.matches) return;
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0) >= r.height * 0.6;
+  if (visible) peek(el);
+  else if (io) io.observe(el);
 }
 
 // Va e vieni dimostrativo: 50 -> 28 -> 72 -> 50

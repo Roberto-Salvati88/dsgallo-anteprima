@@ -1,5 +1,5 @@
-// Esempio di calcolo nella pagina detrazione: 50% subito, 50% finanziato,
-// detrazione IRPEF del 50% divisa in 10 rate annuali.
+// Esempio di calcolo nella pagina detrazione: 50% subito, 50% dilazionato in 10 anni a tasso 0,
+// detrazione IRPEF del 50% divisa in 10 quote annuali. Niente importo di rata: la simulazione si fa al sopralluogo.
 const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0, useGrouping: "always" });
 
 export default function calcoloBonus(root) {
