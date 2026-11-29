@@ -82,6 +82,8 @@
 /* Passi */
 .steps { display: grid; gap: var(--sp-3); counter-reset: step; }
 .steps__item { padding: var(--sp-4); background: var(--white); border-radius: var(--radius-m); border-top: 3px solid var(--orange); }
+/* numero decorativo (l'ordine dei passi lo dà già l'elenco numerato): scritto dal CSS */
+.steps__num::before { content: attr(data-num); }
 .steps__num { display: block; margin-bottom: var(--sp-3); font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--fog); -webkit-text-stroke: 1px var(--concrete); }
 .steps__item h3 { font-size: var(--fs-h3); margin-bottom: var(--sp-2); }
 .steps__item p { color: var(--text-muted); }
@@ -96,14 +98,22 @@
   padding-inline: max(1.25rem, (100vw - var(--container)) / 2);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(1.25rem, (100vw - var(--container)) / 2);
   scrollbar-width: none;
 }
 .lavori__rail.is-pinned { overflow: visible; }
-.lavori__card { flex: 0 0 min(80vw, 420px); margin: 0; scroll-snap-align: start; }
-.lavori__card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-l); }
-.lavori__card figcaption { display: grid; margin-top: var(--sp-2); font-size: var(--fs-s); color: var(--text-muted); }
-.lavori__nota { margin-top: 0.15rem; font-size: 0.75rem; letter-spacing: 0.02em; opacity: 0.75; }
+.lavori__card { flex: 0 0 min(80vw, 420px); display: block; margin: 0; scroll-snap-align: start; color: inherit; text-decoration: none; }
+.lavori__media { display: block; overflow: hidden; border-radius: var(--radius-l); }
+.lavori__card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.6s ease; }
+.lavori__text { display: grid; margin-top: var(--sp-2); font-size: var(--fs-s); color: var(--text-muted); }
 .lavori__card strong { font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; color: var(--ink); }
+.lavori__more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; font-weight: 600; color: var(--orange-text); }
+.lavori__more svg { transition: transform 0.25s ease; }
+.lavori__card:hover img, .lavori__card:focus-visible img { transform: scale(1.04); }
+.lavori__card:hover .lavori__more svg, .lavori__card:focus-visible .lavori__more svg { transform: translateX(4px); }
+.lavori__card:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: var(--radius-l); }
+@media (prefers-reduced-motion: reduce) { .lavori__card img, .lavori__more svg { transition: none; } }
+.lavori__nota { margin-top: 0.15rem; font-size: 0.75rem; letter-spacing: 0.02em; opacity: 0.75; }
 
 /* cYs */
 .cys-teaser { background: var(--white); }

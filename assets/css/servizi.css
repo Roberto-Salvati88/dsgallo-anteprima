@@ -44,7 +44,7 @@
 /* Doppio / triplo vetro */
 .vetro__switch { display: inline-flex; margin-block: var(--sp-3); padding: 0.3rem; background: var(--ink-3); border-radius: 999px; }
 .vetro__switch button { padding: 0.65rem 1.3rem; font-family: var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; transition: background 0.3s, color 0.3s; }
-.vetro__switch button[aria-checked="true"] { background: var(--orange); }
+.vetro__switch button[aria-checked="true"] { background: var(--orange-btn); }
 .vetro__visual {
   position: relative;
   display: grid;
@@ -79,6 +79,12 @@
 .vetro__corner { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45)); transition: opacity 0.5s ease, transform 0.6s var(--ease-out); }
 .vetro__corner--triplo, .vetro__visual[data-mode="triplo"] .vetro__corner--doppio { opacity: 0; transform: scale(0.96); }
 .vetro__visual[data-mode="triplo"] .vetro__corner--triplo { opacity: 1; transform: none; }
+@media (max-width: 599px) {
+  .vetro__visual { gap: var(--sp-2); padding: var(--sp-3) var(--sp-2); min-height: 320px; }
+  .vetro__outside, .vetro__inside { letter-spacing: 0.08em; }
+  .vetro__outside strong, .vetro__inside strong { font-size: 1.9rem; }
+  .vetro__corners { width: clamp(110px, 34vw, 150px); }
+}
 
 
 /* Scena pilotata dallo scroll (tapparelle, tende, porte) */
@@ -113,7 +119,7 @@
 .stagioni[data-mode="inverno"] img[data-season="inverno"] { opacity: 1; transform: none; }
 .stagioni__switch { position: absolute; left: 50%; bottom: var(--sp-3); z-index: 2; display: inline-flex; padding: 0.3rem; background: rgba(24, 28, 36, 0.75); backdrop-filter: blur(8px); border-radius: 999px; transform: translateX(-50%); }
 .stagioni__switch button { padding: 0.6rem 1.3rem; font-family: var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); border-radius: 999px; transition: background 0.3s; }
-.stagioni__switch button[aria-checked="true"] { background: var(--orange); }
+.stagioni__switch button[aria-checked="true"] { background: var(--orange-btn); }
 
 /* Blocchi caratteristiche */
 .features { display: grid; gap: var(--sp-3); }
@@ -146,7 +152,7 @@
 .detr__col--no { background: var(--ink-2); border: 1px solid var(--line-dark); color: rgba(255, 255, 255, 0.72); }
 .detr__col--yes { position: relative; background: var(--white); color: var(--ink); box-shadow: 0 0 0 2px var(--orange), 0 40px 90px -40px rgba(229, 95, 0, 0.6); }
 .detr__tag { font-family: var(--font-display); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--concrete); }
-.detr__col--yes .detr__tag { color: var(--orange); }
+.detr__col--yes .detr__tag { color: var(--orange-text); }
 .detr__name { margin: -0.75rem 0 0; font-size: var(--fs-h3); color: inherit; }
 .detr__col--no .detr__name { color: rgba(255, 255, 255, 0.85); }
 .detr__list { list-style: none; margin: 0; padding: 0; }
@@ -162,7 +168,7 @@
 .detr__result { display: flex; align-items: center; gap: 0.6rem; margin-top: auto; padding: 1rem 1.25rem; border-radius: var(--radius-m); font-family: var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
 .detr__result--no { font-size: var(--fs-m); color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.05); }
 .detr__result--no svg { color: #ef6b6f; }
-.detr__result--yes { justify-content: space-between; flex-wrap: wrap; color: var(--white); background: var(--orange); }
+.detr__result--yes { justify-content: space-between; flex-wrap: wrap; color: var(--white); background: var(--orange-btn); }
 .detr__result--yes span { font-size: var(--fs-m); }
 .detr__result--yes strong { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); line-height: 1; letter-spacing: 0; }
 .detr__vs { align-self: center; justify-self: center; display: grid; place-items: center; width: 52px; height: 52px; font-family: var(--font-display); font-size: var(--fs-s); letter-spacing: 0.1em; text-transform: uppercase; color: var(--concrete); border: 1px solid var(--line-dark); border-radius: 50%; }
@@ -197,3 +203,5 @@
 .pd-grid .compare__label { top: 0.6rem; padding: 0.2rem 0.6rem; font-size: 0.7rem; }
 .pd-grid .compare__label--before { left: 0.6rem; }
 .pd-grid .compare__label--after { right: 0.6rem; }
+@media (min-width: 900px) { .pd-grid--2 { grid-template-columns: repeat(2, 1fr); } }
+.options__note { margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--text-muted); max-width: 72ch; }

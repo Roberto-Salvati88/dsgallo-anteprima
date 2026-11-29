@@ -14,6 +14,13 @@
   align-items: flex-end;
 }
 .hero__media, .hero__scrim { position: absolute; inset: 0; }
+/* poster della scena come sfondo (variabili sullo stesso elemento): su telefono il primo fotogramma verticale,
+   così il browser scarica una sola immagine, quella giusta per lo schermo */
+.hero__media { background: var(--ink) var(--poster, none) center / cover no-repeat; }
+@media (max-width: 950px), (max-aspect-ratio: 1/1) {
+  .hero__media { background-image: var(--poster-m, var(--poster, none)); }
+  .hero[data-frames] .hero__video { visibility: hidden; }
+}
 .hero__canvas, .hero__video { width: 100%; height: 100%; object-fit: cover; }
 .hero__canvas { display: none; }
 .hero.has-frames .hero__canvas { display: block; }
@@ -33,7 +40,8 @@
   .hero__actions { margin-top: var(--sp-3); }
   .hero__actions .btn--large { min-height: 50px; padding-block: 0.7rem; }
   .hero__rating { margin-top: var(--sp-2); }
-  .hero__content .eyebrow { display: none; }
+  /* la riga con servizio e città fa parte del titolo H1: resta sempre visibile, solo più compatta */
+  .hero__content .eyebrow { margin-bottom: var(--sp-1); }
 }
 @media (max-height: 680px) {
   .hero__title { font-size: min(var(--fs-display), 9svh); }
@@ -128,11 +136,7 @@
 .hero--home { height: 520vh; }
 @media (max-width: 640px) { .hero--home { height: 440vh; } }
 /* Su telefono la home mostra la camminata reale dall'ingresso del Castello allo showroom
-   (fotogrammi home-mobile); il primo fotogramma fa da poster, al posto di quello del video desktop */
-@media (max-width: 950px), (max-aspect-ratio: 1/1) {
-  .hero--home .hero__media { background: var(--ink) url("/dsgallo-anteprima/assets/frames/home-mobile/001.webp") center / cover no-repeat; }
-  .hero--home .hero__video { visibility: hidden; }
-}
+   (fotogrammi home-mobile): il primo fotogramma fa da poster (--poster-m in index.njk) */
 
 /* Variante per le pagine servizio: titolo più contenuto */
 .hero--servizio { height: 260vh; }
@@ -278,3 +282,16 @@
 .hero[data-frames*="serramento-esploso"] .hero__canvas { mix-blend-mode: lighten; }
 /* il fondo deve stare nello stesso gruppo del video (il contenitore sticky isola la fusione) */
 .hero[data-frames*="serramento-esploso"] .hero__media { background: var(--ink); }
+
+/* SEO: la riga servizio + città sta dentro l'H1 con lo stesso aspetto dell'eyebrow */
+.hero__kicker { display: flex; width: fit-content; max-width: 100%; line-height: 1.6; }
+
+/* Ingresso del testo della hero al caricamento: in CSS, parte al primo disegno senza aspettare gli script */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(40px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__content > * { animation: hero-rise 1s var(--ease-out) both; }
+  .js .hero__content > :nth-child(2) { animation-delay: 0.08s; }
+  .js .hero__content > :nth-child(3) { animation-delay: 0.16s; }
+  .js .hero__content > :nth-child(4) { animation-delay: 0.24s; }
+  .js .hero__content > :nth-child(n + 5) { animation-delay: 0.32s; }
+}

@@ -25,7 +25,7 @@
 .options { display: grid; gap: var(--sp-3); }
 .option { position: relative; padding: var(--sp-5) var(--sp-4) var(--sp-4); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-l); }
 .option--main { color: var(--white); background: var(--ink); border-color: var(--orange); box-shadow: var(--shadow-m); }
-.option__badge { position: absolute; top: calc(var(--sp-2) * -1); left: var(--sp-4); padding: 0.35rem 0.9rem; font-family: var(--font-display); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--orange); border-radius: 999px; }
+.option__badge { position: absolute; top: calc(var(--sp-2) * -1); left: var(--sp-4); padding: 0.35rem 0.9rem; font-family: var(--font-display); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--orange-btn); border-radius: 999px; }
 .option__title { font-size: var(--fs-h2); margin-bottom: var(--sp-4); }
 .option__steps { display: grid; gap: var(--sp-2); margin-bottom: var(--sp-4); counter-reset: o; }
 .option__steps li { position: relative; padding-left: 2.6rem; counter-increment: o; }
@@ -42,13 +42,13 @@
 .calc__cell { padding: var(--sp-3); background: var(--ink-2); }
 .calc__cell dt { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.6); }
 .calc__cell dd { margin: 0.3rem 0 0; font-family: var(--font-display); font-size: 1.8rem; }
-.calc__cell--hl { background: var(--orange); }
-.calc__cell--hl dt { color: rgba(255, 255, 255, 0.85); }
+.calc__cell--hl { background: var(--orange-btn); }
+.calc__cell--hl dt { color: var(--white); }
 .calc__note { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.5); }
 
 .bonus-small { margin-top: var(--sp-3); font-size: var(--fs-s); color: var(--text-muted); }
-.table a { color: var(--orange); }
-.table tbody th:has(a) { color: var(--orange); } /* la "e" tra due link (es. Tende da sole e zanzariere) */
+.table a { color: var(--orange-text); }
+.table tbody th:has(a) { color: var(--orange-text); } /* la "e" tra due link (es. Tende da sole e zanzariere) */
 
 /* "Il bonus senza pensieri": card numerate, logo partner in basso al centro */
 .why-bonus { display: grid; gap: var(--sp-3); }
@@ -74,15 +74,15 @@
 .docs__item { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2); align-items: start; padding: var(--sp-3); background: var(--white); border-radius: var(--radius-m); border: 1px solid rgba(24, 28, 36, 0.08); }
 .docs__item--you { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange) inset; }
 .docs__num { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; font-family: var(--font-display); font-size: 1.1rem; color: var(--white); background: var(--ink); }
-.docs__item--you .docs__num { background: var(--orange); }
+.docs__item--you .docs__num { background: var(--orange-btn); }
 .docs__item h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 1.2rem; margin: 0.2rem 0 0.4rem; }
 .docs__item p { color: var(--text-muted); }
 .docs__item p strong { color: var(--ink); font-weight: 600; }
-.docs__tag { display: inline-block; padding: 0.15rem 0.6rem; font-family: var(--font-body, inherit); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); background: var(--orange); border-radius: 999px; }
+.docs__tag { display: inline-block; padding: 0.15rem 0.6rem; font-family: var(--font-body, inherit); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); background: var(--orange-btn); border-radius: 999px; }
 .docs__tag--us { color: var(--ink); background: rgba(24, 28, 36, 0.08); }
 
 /* "Due modi": kicker, esempio numerico, nota */
-.option__kicker { font-family: var(--font-display); font-size: var(--fs-xs, 0.8rem); letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.4rem; }
+.option__kicker { font-family: var(--font-display); font-size: var(--fs-xs, 0.8rem); letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 0.4rem; }
 .option__example { margin: var(--sp-3) 0; padding: var(--sp-3); border-radius: var(--radius-m); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
 .option__example--light { background: var(--fog, #f1efea); border-color: rgba(24, 28, 36, 0.08); }
 .option__example-title { font-size: var(--fs-xs, 0.8rem); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; margin-bottom: var(--sp-1); }

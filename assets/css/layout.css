@@ -27,7 +27,7 @@
   font-size: var(--fs-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 /* sulle foto scure l'arancione pieno si legge poco: tono più chiaro, più peso e un'ombra */
 .page-hero .eyebrow,
@@ -67,7 +67,8 @@
 }
 .site-header--on-dark:not(.is-scrolled):not(.is-open) {
   color: var(--white);
-  background: transparent;
+  /* velo scuro leggero dietro al menu: il testo bianco resta leggibile su qualsiasi foto */
+  background: linear-gradient(180deg, rgba(24, 28, 36, 0.3), rgba(24, 28, 36, 0));
   backdrop-filter: none;
   border-color: transparent;
 }
@@ -212,7 +213,7 @@
   padding-top: var(--sp-3);
   border-top: 1px solid var(--line-dark);
   font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.58);
 }
 .site-footer__legal p { margin-bottom: 0.4rem; }
 
@@ -262,3 +263,9 @@ html body .iubenda-tp-btn.iubenda-tp-btn:not(.iubenda-floatable-tb-btn)[data-tp-
   html body .iubenda-tp-btn.iubenda-tp-btn:not(.iubenda-floatable-tb-btn)[data-tp-float][data-tp-float] { bottom: 80px !important; }
 }
 html.is-top body .iubenda-tp-btn.iubenda-tp-btn:not(.iubenda-floatable-tb-btn)[data-tp-float][data-tp-float] { opacity: 0 !important; pointer-events: none; }
+
+/* Fondi scuri: il testo arancione usa l'arancione pieno del marchio (già leggibile sul nero);
+   i riquadri chiari al loro interno tornano alla variante per fondi chiari */
+.section--dark, .hero, .page-hero, .scene, .esploso, .cta, .site-footer, .option--main, .calc, .rc, .detr__col--no, .percorso, .media-card,
+.site-header--on-dark:not(.is-scrolled):not(.is-open) { --orange-text: var(--orange); }
+.detr__col--yes, .section--dark .steps__item, .section--dark .why-bonus__card, .section--dark .option:not(.option--main), .mega, .mobile-menu { --orange-text: #ad4500; }

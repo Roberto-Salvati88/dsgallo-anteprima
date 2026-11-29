@@ -42,7 +42,7 @@ address { font-style: normal; }
   border-radius: 4px;
 }
 
-::selection { background: var(--orange); color: var(--white); }
+::selection { background: var(--orange-btn); color: var(--white); }
 
 .skip-link {
   position: absolute;
@@ -50,7 +50,7 @@ address { font-style: normal; }
   top: -100px;
   z-index: 1000;
   padding: var(--sp-1) var(--sp-2);
-  background: var(--orange);
+  background: var(--orange-btn);
   color: var(--white);
   font-weight: 600;
 }

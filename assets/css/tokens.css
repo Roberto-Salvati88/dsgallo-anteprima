@@ -31,6 +31,11 @@
   --line-dark: rgba(255, 255, 255, 0.12);
   --orange: #e55f00;
   --orange-dark: #b84a00;
+  /* accessibilità (contrasto WCAG AA): l'arancione del marchio resta --orange; queste due varianti
+     si usano solo dove c'è testo piccolo */
+  --orange-btn: #c45100; /* fondo sotto testo bianco: pulsanti, etichette (4,6:1) */
+  --orange-text: #ad4500; /* testo arancione su fondi chiari (almeno 4,8:1); sui fondi scuri torna --orange */
+  --cys-gold-text: #8a6c1c; /* oro cYs per testo su fondo bianco */
   --orange-soft: #fff1e6;
   --wa: #25d366;
 

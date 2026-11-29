@@ -9,7 +9,7 @@
 .dove__hours dt { color: var(--text-muted); }
 .dove__hours dd { display: grid; margin: 0; font-weight: 600; text-align: right; white-space: nowrap; }
 .dove__contacts { display: grid; gap: 0.4rem; font-weight: 600; }
-.dove__contacts a:hover { color: var(--orange); }
+.dove__contacts a:hover { color: var(--orange-text); }
 .dove__gallery { display: grid; gap: var(--sp-3); }
 .dove__gallery figure { margin: 0; overflow: hidden; background: var(--white); border-radius: var(--radius-m); box-shadow: var(--shadow-m); }
 .dove__gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -19,3 +19,9 @@
   .dove { grid-template-columns: 0.9fr 1.1fr; gap: var(--sp-6); }
   .dove__gallery { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Zone servite */
+.zone { display: grid; gap: var(--sp-4); }
+@media (min-width: 900px) { .zone { grid-template-columns: repeat(2, 1fr); column-gap: var(--sp-5); } }
+.zone__title { font-size: 1.35rem; }
+.zone .chips { margin-top: var(--sp-2); }
