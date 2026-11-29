@@ -1,10 +1,1 @@
-// Tende invernali: interruttore estate / inverno sulla stessa scena.
-export default function stagioni(el) {
-  const buttons = [...el.querySelectorAll("[data-season-option]")];
-  buttons.forEach((b) =>
-    b.addEventListener("click", () => {
-      el.dataset.mode = b.dataset.seasonOption;
-      buttons.forEach((o) => o.setAttribute("aria-checked", String(o === b)));
-    }),
-  );
-}
+export default function t(t){const e=[...t.querySelectorAll("[data-season-option]")];e.forEach(a=>a.addEventListener("click",()=>{t.dataset.mode=a.dataset.seasonOption,e.forEach(t=>t.setAttribute("aria-checked",String(t===a)))}))}
