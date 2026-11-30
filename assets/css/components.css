@@ -229,7 +229,7 @@
   touch-action: pan-y;
   --pos: 50%;
 }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; user-select: none; }
 .compare__after { clip-path: inset(0 0 0 var(--pos)); }
 .compare__handle {
   position: absolute;
@@ -312,8 +312,9 @@
 @media (prefers-reduced-motion: reduce) {
   .compare__handle::before, .compare__hint svg { animation: none; }
 }
-.compare__range { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
-.compare__range:active { cursor: grabbing; }
+.compare__range { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.compare { cursor: grab; }
+.compare.is-active { cursor: grabbing; }
 .compare__label {
   position: absolute;
   top: var(--sp-2);
@@ -482,18 +483,8 @@
 .compare.compare--pull .compare__hint { top: calc(50% + 62px); }
 /* fotogrammi reali: la zanzariera resta intera; la presa è una pastiglia in basso che scorre su una guida */
 .compare__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.compare.compare--frames::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 34px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.28); pointer-events: none; }
-.compare.compare--frames .compare__handle { top: auto; bottom: 35px; left: clamp(6%, var(--pos), 94%); width: 0; height: 0; background: none; transform: none; }
-.compare.compare--frames .compare__handle::after { content: "‹ ›"; width: 58px; height: 34px; font-size: 1.1rem; color: var(--white); background: rgba(24, 28, 36, 0.62); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; }
-.compare.compare--frames .compare__handle::before { width: 58px; height: 34px; border-radius: 999px; }
-.compare.compare--frames .compare__hint { top: auto; bottom: 66px; left: clamp(20%, var(--pos), 80%); opacity: 0; transform: translateX(-50%) translateY(6px); }
-/* "‹ Chiudi | Apri ›": nascosto a riposo, compare al passaggio del mouse, mentre si clicca e si trascina, e nella dimostrazione */
-.compare.compare--frames:hover .compare__hint,
-.compare.compare--frames.is-active .compare__hint,
-.compare.compare--frames.is-peek .compare__hint,
-.compare.compare--frames.is-focus .compare__hint { opacity: 1; transform: translateX(-50%); }
-@media (hover: none) { .compare.compare--frames:hover .compare__hint { opacity: 0; } .compare.compare--frames.is-active .compare__hint, .compare.compare--frames.is-peek .compare__hint { opacity: 1; } }
-/* presa piena: la guida non deve vedersi attraverso */
-.compare.compare--frames .compare__handle::after { background: rgba(24, 28, 36, 0.88); }
+/* Zanzariera a fotogrammi: stessa presa, anello, etichetta e dimostrazione delle altre card.
+   Niente linea verticale: la barra vera della zanzariera si muove nella foto e la linea non coinciderebbe. */
+.compare.compare--frames .compare__handle { background: transparent; }
 /* zanzariera: la parte che cambia è solo dentro il vano (bordi alto/basso inclinati in prospettiva), così telaio e pavimento restano fermi */
 .compare--pull[data-open-after] .compare__after { clip-path: polygon(var(--min) 18.5%, var(--pos) calc(18.5% - 10.8% * var(--f, 0)), var(--pos) calc(90% + 3% * var(--f, 0)), var(--min) 90%); }
