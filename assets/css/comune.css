@@ -9,3 +9,22 @@
 .cgal__grid { columns: 2; column-gap: var(--sp-2); }
 @media (min-width: 900px) { .cgal__grid { columns: 4; } }
 .cgal__grid img { display: block; width: 100%; height: auto; margin-bottom: var(--sp-2); border-radius: var(--radius-m); break-inside: avoid; }
+/* Clima del comune: dati DPR 412 + aggancio per la chiamata */
+.clima__grid { display: grid; gap: var(--sp-4); align-items: start; }
+@media (min-width: 900px) { .clima__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-5); } }
+.clima__dati { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); margin: 0; }
+.clima__dato { padding: var(--sp-2) var(--sp-3); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); }
+.clima__dato dt { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.clima__dato dd { margin: 0.25rem 0 0; font-family: var(--font-display); font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); line-height: 1; color: var(--ink); }
+.clima__dato dd small { font-size: 0.5em; }
+.clima__dato .clima__dd-testo { font-size: clamp(1.1rem, 1rem + 0.6vw, 1.35rem); line-height: 1.2; }
+.clima__testo p { margin: 0 0 var(--sp-2); }
+.clima__fonte { font-size: 0.85rem; color: var(--ink-3); }
+.clima__hook { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); padding: var(--sp-4); background: var(--ink); color: var(--white); border-radius: var(--radius-m); }
+.clima__hook p { margin: 0; color: rgba(255, 255, 255, 0.85); }
+.clima__hook-title { margin: 0 0 var(--sp-1); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); line-height: 1.15; color: var(--white); }
+.clima__hook-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.clima__hook-actions .btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+@media (min-width: 900px) { .clima__hook { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+@media (max-width: 520px) { .clima__hook { padding: var(--sp-3); } .clima__hook-actions .btn { width: 100%; justify-content: center; } }
+@media (max-width: 520px) { .clima__dato { padding: var(--sp-2); } .clima__dato dt { font-size: 0.7rem; letter-spacing: 0.02em; } }
