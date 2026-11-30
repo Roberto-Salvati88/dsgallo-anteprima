@@ -135,8 +135,8 @@
 /* Home: più scroll per il video e per l'ingresso lento del logo */
 .hero--home { height: 520vh; }
 @media (max-width: 640px) { .hero--home { height: 440vh; } }
-/* Su telefono la home mostra la camminata reale dall'ingresso del Castello allo showroom
-   (fotogrammi home-mobile): il primo fotogramma fa da poster (--poster-m in index.njk) */
+/* Su telefono la home mostra la stessa portafinestra che si apre su Torino del desktop
+   (fotogrammi hero-ds-gallo, 9:16): il primo fotogramma fa da poster (--poster-m in index.njk) */
 
 /* Variante per le pagine servizio: titolo più contenuto */
 .hero--servizio { height: 260vh; }
